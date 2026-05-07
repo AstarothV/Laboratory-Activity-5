@@ -1,0 +1,18 @@
+# PHP
+vendor/
+composer.lock
+
+# CI4
+writable/
+env
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
