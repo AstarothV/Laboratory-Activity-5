@@ -29,11 +29,20 @@ class CreateUsersTable extends Migration
                 'constraint' => ['admin', 'user'],
                 'default'    => 'user',
             ],
+            'status'   => [
+                'type'       => 'ENUM',
+                'constraint' => ['active', 'inactive'],
+                'default'    => 'active',
+            ],
             'created_at' => [
                 'type' => 'TIMESTAMP',
                 'null' => true,
             ],
             'updated_at' => [
+                'type' => 'TIMESTAMP',
+                'null' => true,
+            ],
+            'deleted_at' => [
                 'type' => 'TIMESTAMP',
                 'null' => true,
             ],

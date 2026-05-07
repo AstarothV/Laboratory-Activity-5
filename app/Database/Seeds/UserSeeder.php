@@ -16,11 +16,13 @@ class UserSeeder extends Seeder
                 'username' => 'admin',
                 'password' => password_hash('admin123', PASSWORD_BCRYPT),
                 'role'     => 'admin',
+                'status'   => 'active',
             ],
             [
                 'username' => 'user1',
                 'password' => password_hash('user123', PASSWORD_BCRYPT),
                 'role'     => 'user',
+                'status'   => 'active',
             ],
         ];
 
