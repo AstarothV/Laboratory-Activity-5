@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Controllers;
+use App\Models\UserModel;
 
 class Dashboard extends BaseController
 {
@@ -14,7 +15,14 @@ class Dashboard extends BaseController
             return view('unauthorized');
         }
 
-        return view('dashboard_admin');
+        // 1. Instantiate the Model
+        $model = new UserModel();
+
+        // 2. Fetch all users from the database
+        $data['users'] = $model->findAll();
+
+        // 3. Pass the $data array to the view
+        return view('dashboard_admin', $data);
     }
 
     public function user()

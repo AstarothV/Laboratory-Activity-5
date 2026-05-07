@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>User Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -102,11 +103,55 @@
             text-decoration: none;
             transition: all 0.3s ease;
             margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .logout-btn:hover {
             background: rgba(255,80,80,0.25);
             transform: translateY(-1px);
+        }
+
+        /* New Feature Styles */
+        .user-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .activity-item {
+            padding: 12px;
+            border-left: 2px solid #0ea5e9;
+            background: rgba(255,255,255,0.03);
+            margin-bottom: 10px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .activity-date {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.3);
+            display: block;
+        }
+
+        .activity-text {
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 640px) {
+            body { padding: 20px 15px; }
+            
+            .user-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card { padding: 24px; }
+
+            h1 { font-size: 1.8rem; }
+
+            .info-row { font-size: 0.75rem; }
         }
     </style>
 </head>
@@ -114,28 +159,73 @@
     <div class="container">
         <div class="card">
             <div class="badge">User</div>
-            <h1>User Dashboard</h1>
+            <h1 style="display: flex; align-items: center; gap: 12px;"><i class="fas fa-th-large" style="color: #0ea5e9;"></i> User Dashboard</h1>
             <p class="subtitle">Welcome back, <?= session()->get('username') ?></p>
         </div>
 
-        <div class="notice">
-            You are logged in as a regular user. Some features are restricted to admins only.
+        <div class="user-grid">
+            <div class="card" style="margin-bottom: 0;">
+                <h3 style="font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;"><i class="fas fa-shield-alt" style="width: 18px;"></i> Account Overview</h3>
+                <div class="info-row">
+                    <span class="info-label">Status</span>
+                    <span class="info-value" style="color: #10b981;">● Active</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Member Since</span>
+                    <span class="info-value"><?= date('M Y') ?></span>
+                </div>
+            </div>
+            
+        <div class="card" style="margin-bottom: 0;">
+                <h3 style="font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;"><i class="fas fa-lock" style="width: 18px;"></i> Security</h3>
+                <div class="info-row">
+                    <span class="info-label">Last Login</span>
+                    <span class="info-value">Just now</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">2FA Status</span>
+                    <span class="info-value" style="opacity: 0.5;">Disabled</span>
+                </div>
+            </div>
         </div>
 
         <div class="card">
-            <div class="info-row">
-                <span class="info-label">Logged in as</span>
-                <span class="info-value"><?= session()->get('username') ?></span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Role</span>
-                <span class="info-value"><?= session()->get('role') ?></span>
-            </div>
+            <h3 style="font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;"><i class="fas fa-server" style="width: 18px;"></i> Session Information</h3>
             <div class="info-row">
                 <span class="info-label">Session ID</span>
-                <span class="info-value"><?= session_id() ?></span>
+                <span class="info-value" style="font-size: 0.75rem; word-break: break-all;"><?= session_id() ?></span>
             </div>
-            <a href="<?= site_url('auth/logout') ?>" class="logout-btn">Logout</a>
+            <div class="info-row">
+                <span class="info-label">User ID</span>
+                <span class="info-value"><?= session()->get('user_id') ?? 'N/A' ?></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Session Started</span>
+                <span class="info-value"><?= date('M d, Y H:i:s') ?></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">IP Address</span>
+                <span class="info-value"><?= request()->getIPAddress() ?></span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="font-family: 'Fraunces', serif; font-size: 1.1rem; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;"><i class="fas fa-clock" style="width: 20px;"></i> Recent Activity</h3>
+            <div class="activity-item">
+                <span class="activity-date">Today at <?= date('H:i') ?></span>
+                <span class="activity-text">Successful login from IP: <?= request()->getIPAddress() ?></span>
+            </div>
+            <div class="activity-item" style="border-left-color: rgba(255,255,255,0.1);">
+                <span class="activity-date">Yesterday</span>
+                <span class="activity-text">Profile information updated</span>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <a href="<?= site_url('auth/logout') ?>" class="logout-btn">
+                <i class="fas fa-sign-out-alt" style="width: 16px;"></i>
+                Logout
+            </a>
         </div>
     </div>
     <?= view('partials/settings') ?>
